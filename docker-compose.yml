@@ -1,0 +1,74 @@
+version: '3.8'
+services:
+  toxiproxy:
+    image: shopify/toxiproxy:latest
+    ports:
+      - "8474:8474"
+
+  node1:
+    build: .
+    environment:
+      - NODE_ID=1
+      - PORT=8001
+      - PEERS=toxiproxy:8002,toxiproxy:8003,toxiproxy:8004,toxiproxy:8005,toxiproxy:8006
+      - MODE=A
+    ports:
+      - "8001:8001"
+
+  node2:
+    build: .
+    environment:
+      - NODE_ID=2
+      - PORT=8002
+      - PEERS=toxiproxy:8001,toxiproxy:8003,toxiproxy:8004,toxiproxy:8005,toxiproxy:8006
+      - MODE=A
+    ports:
+      - "8002:8002"
+
+  node3:
+    build: .
+    environment:
+      - NODE_ID=3
+      - PORT=8003
+      - PEERS=toxiproxy:8001,toxiproxy:8002,toxiproxy:8004,toxiproxy:8005,toxiproxy:8006
+      - MODE=A
+    ports:
+      - "8003:8003"
+
+  node4:
+    build: .
+    environment:
+      - NODE_ID=4
+      - PORT=8004
+      - PEERS=toxiproxy:8001,toxiproxy:8002,toxiproxy:8003,toxiproxy:8005,toxiproxy:8006
+      - MODE=A
+    ports:
+      - "8004:8004"
+
+  node5:
+    build: .
+    environment:
+      - NODE_ID=5
+      - PORT=8005
+      - PEERS=toxiproxy:8001,toxiproxy:8002,toxiproxy:8003,toxiproxy:8004,toxiproxy:8006
+      - MODE=A
+    ports:
+      - "8005:8005"
+
+  node6:
+    build: .
+    environment:
+      - NODE_ID=6
+      - PORT=8006
+      - PEERS=toxiproxy:8001,toxiproxy:8002,toxiproxy:8003,toxiproxy:8004,toxiproxy:8005
+      - MODE=B
+      - ADV=1
+    ports:
+      - "8006:8006"
+    command: ["python", "src/adversary.py"]
+
+  client:
+    build: .
+    environment:
+      - PEERS=toxiproxy:8001,toxiproxy:8002,toxiproxy:8003,toxiproxy:8004,toxiproxy:8005,toxiproxy:8006
+    command: ["python", "src/client.py"]

@@ -1,0 +1,33 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+.DS_Store
+.env
+.idea/
+.vscode/
+
+# Python virtual environments
+venv/
+ENV/
+env/
+
+# macOS
+.AppleDouble
+.LSOverride
+
+# distribution/build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# docs
+*.pdf
+
+# node-specific
+.tox/
+.coverage
+htmlcov/
